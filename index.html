@@ -32,31 +32,30 @@
 
   <!-- Main panel -->
   <section class="card main-card" aria-labelledby="main-title">
-    <div class="main-head">
-      <div>
-        <h2 id="main-title">A month of hormone levels: compare people</h2>
-        <div class="sub">Lines: the typical (median) person for each profile. Shaded: the range of healthy people with that profile. Edit or add profiles in the panel.</div>
-      </div>
-    </div>
+    <h2 id="main-title">One cycle, hour by hour: compare people</h2>
+    <div class="sub">Pick a hormone, then set up to three people below. Zoom in to a few days to see daily rhythms.</div>
     <div class="filter-row">
       <div class="seg" role="tablist" aria-label="Hormone" id="hormone-tabs"></div>
       <div class="seg" role="group" aria-label="Scale">
         <button type="button" data-scale="log" aria-pressed="true">Log</button>
         <button type="button" data-scale="lin" aria-pressed="false">Linear</button>
       </div>
-      <label class="check"><input type="checkbox" id="show-bands" checked> Show ranges</label>
+      <label class="check"><input type="checkbox" id="show-bands" checked> Show spread between people</label>
     </div>
-    <div class="main-grid">
-      <div class="main-chart">
-        <div class="chart-title" id="chart-title"></div>
-        <div id="chart-month"></div>
+    <div class="filter-row view-row">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-win="1">1 day</button>
+        <button type="button" data-win="3">3 days</button>
+        <button type="button" data-win="7">1 week</button>
+        <button type="button" data-win="all">Whole cycle</button>
       </div>
-      <aside class="profiles" aria-label="Profiles">
-        <div id="profiles"></div>
-        <button type="button" class="iconbtn add-profile" id="add-profile">+ Add profile</button>
-      </aside>
+      <label class="slider"><span>Days shown</span><input type="range" id="win" min="1" max="28" value="28"><output id="win-out">28 days</output></label>
+      <label class="slider"><span>Starting at</span><input type="range" id="start" min="1" max="1" value="1"><output id="start-out">—</output></label>
     </div>
-    <div class="adjustments" id="adjustments" aria-live="polite"></div>
+    <div class="chart-title" id="chart-title"></div>
+    <div id="chart-legend"></div>
+    <div id="chart-month"></div>
+    <div class="profiles-grid" id="profiles" aria-label="People to compare"></div>
   </section>
 
   <!-- Secondary panels -->
@@ -77,7 +76,7 @@
     </section>
   </div>
 
-  <p class="small muted method-note">How this works: reference curves come from healthy-population studies. Profile settings multiply them by published <em>average</em> effects, so a line shows a typical person with that profile, not a prediction for any individual. Phase values are placed on approximate cycle days. Every number, its source and its limits are on the <a href="details.html">full evidence page</a>; extraction notes are in the <a href="https://github.com/dryguz/hormones_levels/tree/HEAD/research">research folder</a>. Not medical advice.</p>
+  <p class="small muted method-note">How this works: reference curves come from healthy-population studies. Profile settings multiply them by published <em>average</em> effects, so a line shows a typical person with that profile, not a prediction for any individual. Phase values are placed on approximate cycle days. Daily rhythms are drawn only where their size is published (cortisol in everyone, testosterone in men); their shapes are built from published peak and trough times and sizes, not from measured hourly curves. A person with no verified data for a hormone is listed but not drawn: a line at zero would wrongly say the hormone is absent. Every number, its source and its limits are on the <a href="details.html">full evidence page</a>; extraction notes are in the <a href="https://github.com/dryguz/hormones_levels/tree/HEAD/research">research folder</a>. Not medical advice.</p>
 </main>
 </body>
 </html>

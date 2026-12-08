@@ -49,7 +49,6 @@ The dashboard's monthly chart shifts reference levels by published **average** e
 |---|---|---|---|---|
 | Man, age | Testosterone | Age-specific population medians and ranges: 18.4 nmol/L at 19–39 y; 18.0 (45–49), 16.3 (60–64), 15.8 (70–74), 13.5 (75–79), LC-MS/MS | Travison 2017; Aribas 2022 (Rotterdam) | moderate |
 | Man, BMI 25–30 / 30+ | Testosterone | −2.32 / −5.09 nmol/L vs BMI < 25 (men 40–79) | Wu 2008 (EMAS) | strong |
-| Man, afternoon sample | Testosterone | −20–25% at 30–40 y, ~−10% at 70 y vs 8 am | Brambilla 2009 | moderate |
 | Man, 1 week of 5-h nights | Testosterone | −10 to −15% | Leproult 2011 | moderate |
 | Man, age | LH | +0.08 IU/L per year after 40 | Camacho 2013 (EMAS) | moderate |
 | Woman, BMI 30+ | Progesterone / LH / total E2 | −15% / −17% / no change (free E2 +22%) | Yeung 2013 (BioCycle) | moderate |
@@ -61,3 +60,12 @@ The dashboard's monthly chart shifts reference levels by published **average** e
 **Not applied (no verified average size):** endurance training in men (50–75% of sedentary levels in a subset of heavily trained men, narrative review), sleep loss in women, effects of BMI/activity/age on women's testosterone, endogenous estradiol and progesterone on the pill (strongly suppressed, but no pooled values found), progesterone in men.
 
 **A premise worth checking.** "Differences between people are bigger than one person's fluctuations" holds for men's testosterone (≈3.5× between men vs ≈1.3× from 8 am to 4 pm), is roughly even for estradiol (≈10× between women at ovulation vs ≈6.5× within a cycle), and does not hold for progesterone (>100× within a cycle vs ≈4× between women at mid-luteal).
+
+## 6. Daily rhythms on the dashboard's hour-by-hour chart
+
+Notes: `08-daily-rhythms-gaps.md`. Hourly mean profiles could not be retrieved (full texts not available), so shapes are built from published parameters and labelled as such:
+
+- **Cortisol (women and men alike):** nadir ~00:18 (< 2 µg/dL), rise starting 02:00–04:00, peak ~08:32 (15.5 µg/dL), below the 24-h mean 19:43–05:31 (Debono 2009; Harrison 2019). Between-person band: 95% reference range at peak (11.7–20.6) and nadir (1.5–2.5). The 24-h mean level is not published in the abstract; the peak–nadir midpoint is used for the two crossing points.
+- **Testosterone (men):** cosine with peak at 07:15 (Diver 2003: 07:00–07:30), amplitude set so 16:00 is 20–25% below 08:00 at age 30–40 and ~10% at 70 (Brambilla 2009, who also used cosinor models). This gives a smaller swing than the ≥43% peak-to-trough fall in 30-min sampling (Diver 2003), which includes pulse-to-pulse variation.
+- **Not drawn as rhythms:** women's estradiol, progesterone, LH and testosterone (a small early-morning peak in salivary free estradiol is reported, size unknown; Bao 2003), men's LH and estradiol (small within-day variation; Brambilla 2009).
+- **Still no verified values:** men's progesterone, men's estradiol median (only reference intervals: 12–136 pmol/L LC-MS/MS; "50–150 pmol/L" in another LC-MS/MS cohort), endogenous estradiol/progesterone on the combined pill ("very low", values only in figures).
