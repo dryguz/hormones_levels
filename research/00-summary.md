@@ -40,3 +40,24 @@ Summary of the evidence review behind the dashboard. Detailed extraction notes, 
 3. People differ in sensitivity: identical hormone changes produce symptoms in some people and not in others.
 4. Expectation affects symptom reports (Ruble 1977).
 5. Sampling sparsity and averaging hide daily rhythms and individual timing.
+
+## 5. Profile modifiers used on the dashboard
+
+The dashboard's monthly chart shifts reference levels by published **average** effects. Only effects with a verified size are applied; the rest are shown as notes. Details: `06-modifiers-men.md`, `07-modifiers-women.md`.
+
+| Profile setting | Hormone | Applied effect | Source | Strength |
+|---|---|---|---|---|
+| Man, age | Testosterone | Age-specific population medians and ranges: 18.4 nmol/L at 19–39 y; 18.0 (45–49), 16.3 (60–64), 15.8 (70–74), 13.5 (75–79), LC-MS/MS | Travison 2017; Aribas 2022 (Rotterdam) | moderate |
+| Man, BMI 25–30 / 30+ | Testosterone | −2.32 / −5.09 nmol/L vs BMI < 25 (men 40–79) | Wu 2008 (EMAS) | strong |
+| Man, afternoon sample | Testosterone | −20–25% at 30–40 y, ~−10% at 70 y vs 8 am | Brambilla 2009 | moderate |
+| Man, 1 week of 5-h nights | Testosterone | −10 to −15% | Leproult 2011 | moderate |
+| Man, age | LH | +0.08 IU/L per year after 40 | Camacho 2013 (EMAS) | moderate |
+| Woman, BMI 30+ | Progesterone / LH / total E2 | −15% / −17% / no change (free E2 +22%) | Yeung 2013 (BioCycle) | moderate |
+| Woman, BMI 25–30 | LH | −10% | Yeung 2013 | weak |
+| Woman, very high activity | Luteal progesterone | −22% | Ahrens 2014 (BioCycle) | moderate |
+| Woman, age 40–45 | Early-follicular E2 | +91% vs age 20–25; other phases not different | Klein 1996 (n = 41) | weak |
+| Woman, combined pill | Testosterone | −0.49 nmol/L total; free −61% | Zimmerman 2014 | strong |
+
+**Not applied (no verified average size):** endurance training in men (50–75% of sedentary levels in a subset of heavily trained men, narrative review), sleep loss in women, effects of BMI/activity/age on women's testosterone, endogenous estradiol and progesterone on the pill (strongly suppressed, but no pooled values found), progesterone in men.
+
+**A premise worth checking.** "Differences between people are bigger than one person's fluctuations" holds for men's testosterone (≈3.5× between men vs ≈1.3× from 8 am to 4 pm), is roughly even for estradiol (≈10× between women at ovulation vs ≈6.5× within a cycle), and does not hold for progesterone (>100× within a cycle vs ≈4× between women at mid-luteal).
