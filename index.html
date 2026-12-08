@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hormones fluctuate in everyone: what the data show</title>
+<meta name="description" content="An evidence-based dashboard of hormone fluctuations in women and men: real units, daily and monthly rhythms, differences between people, effects of sleep, exercise, sex, food and stress, and what is (not) known about hormones and mood.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Hormone fluctuations</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#compare">Like with like</a>
+      <a href="#daily">Daily clocks</a>
+      <a href="#cycle">Menstrual cycle</a>
+      <a href="#spread">Person vs people</a>
+      <a href="#events">Events</a>
+      <a href="#behaviour">Level vs experience</a>
+      <a href="#methods">Sources</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Units">
+        <button type="button" data-units="si" aria-pressed="true">SI units</button>
+        <button type="button" data-units="conv" aria-pressed="false">US units</button>
+      </div>
+      <button type="button" class="iconbtn" id="theme-toggle" aria-label="Colour theme">Theme: auto</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ INTRO -->
+<section id="intro" class="block" style="margin-top:12px">
+  <h1>Hormones fluctuate in everyone</h1>
+  <p class="lede">A popular chart shows a woman's month as a hormonal rollercoaster next to a man's flat line, with no units and no source, and suggests that men find it easier to stay emotionally steady. Real measurements look different. Bodies run several clocks at once (minutes, a day, a month, a lifetime). Every hormone has its own units. People differ widely from each other. And the same change in concentration can be felt strongly by one person and not at all by another.</p>
+  <p class="lede">This page shows what published measurements support, and marks where the evidence stops.</p>
+
+  <div class="callout">
+    <strong>What a hormone chart needs before it means anything</strong>
+  </div>
+  <ol class="principles">
+    <li><strong>Units</strong> Estradiol is measured in pmol/L or pg/mL, testosterone in nmol/L or ng/dL, LH in IU/L. Different hormones on one unlabeled axis are numbers with no common scale.</li>
+    <li><strong>Same hormone, same method</strong> To compare women and men, compare the same hormone, measured the same way. Women make testosterone; men make estradiol.</li>
+    <li><strong>Timescale</strong> Pulses (hours), the daily rhythm, the ~monthly cycle, seasons and ageing all overlap. A flat line usually means the shorter rhythms were averaged away or never measured.</li>
+    <li><strong>Population vs person</strong> A reference curve summarizes many people. One person's levels and timing can sit anywhere inside, or outside, that range.</li>
+    <li><strong>Total vs free</strong> Most testosterone and cortisol in blood is bound to carrier proteins. The total number on a lab report is not the amount reaching tissues.</li>
+    <li><strong>Level ≠ experience</strong> Effects on mood and behaviour depend on receptors, brain sensitivity, context and expectations. Bigger swings on a chart do not mean bigger feelings.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ COMPARE -->
+<section id="compare" class="block">
+  <h2>1. Compare like with like: same hormone, both sexes</h2>
+  <p class="prose">The usual chart plots "female hormones" for women and testosterone for men. Here the same hormone is shown for both, on the same scale. Ranges are reference intervals from healthy people: the spread between individuals at the same point in time.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Estradiol: women across the cycle vs men</h3>
+      <div class="sub">Serum, one LC-MS/MS method for all groups · <span data-unit-label="E2"></span> · log scale</div>
+      <div id="chart-e2-compare"></div>
+      <p class="source" data-src="verdonk2019"></p>
+    </div>
+    <div class="card">
+      <h3>Testosterone: women vs men</h3>
+      <div class="sub">Serum total testosterone · <span data-unit-label="T"></span> · log scale</div>
+      <div id="chart-t-compare"></div>
+      <p class="source" data-src="travison2017 braunstein2011 bui2013"></p>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p><strong>What this shows.</strong> Men's estradiol range overlaps the lower part of women's early-follicular range. Women's testosterone sits roughly 15–20 times below men's, and its rise around ovulation is small compared with the spread between women and with day-to-day noise; in daily LC-MS/MS measurements of 25 women a mid-cycle peak was not visible in every woman.<sup class="cite" data-cite="braunstein2011 bui2013 stern2024"></sup></p>
+    <p><strong>Caveat.</strong> The testosterone ranges come from different studies, assays and percentile definitions (2.5th–97.5th vs 5th–95th), so their edges are approximate.</p>
+  </div>
+</section>
+
+<!-- ============================================================ DAILY -->
+<section id="daily" class="block">
+  <h2>2. Everyone runs on daily clocks</h2>
+  <p class="prose">The biggest routine swings in many hormones happen within 24 hours, in women and men alike. They are invisible on a chart with one value per day.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Cortisol over 24 hours (healthy adults)</h3>
+      <div class="sub">Serum · <span data-unit-label="CORT"></span> · dots = group values, bars = 95% reference range</div>
+      <div id="chart-cortisol"></div>
+      <p class="source" data-src="debono2009"></p>
+    </div>
+    <div class="card">
+      <h3>Testosterone in men changes within a day</h3>
+      <div class="sub">Serum total testosterone</div>
+      <div class="tiles" id="tiles-t-daily"></div>
+    </div>
+  </div>
+  <div class="grid grid-3" style="margin-top:16px">
+    <div class="card">
+      <h3>Waking up</h3>
+      <p class="small">Salivary cortisol rises by 50–75% within 30 minutes of waking, in women and men.<sup class="cite" data-cite="pruessner1997"></sup> One day's value is mostly situational: two to six days of sampling are needed to estimate a person's typical response.<sup class="cite" data-cite="hellhammer2007 stalder2016"></sup></p>
+    </div>
+    <div class="card">
+      <h3>Night-time hormones</h3>
+      <p class="small">Melatonin is low by day and peaks at night (24-h mean 73 pmol/L, night peak 161 pmol/L in 98 young men).<sup class="cite" data-cite="zeitzer1999"></sup> Prolactin is highest during sleep.<sup class="cite" data-cite="spiegel1995"></sup> Growth hormone comes in pulses in both sexes; integrated 24-h levels were higher in young women than in young men.<sup class="cite" data-cite="ho1987"></sup></p>
+    </div>
+    <div class="card">
+      <h3>Women and men share the cortisol rhythm</h3>
+      <p class="small">Total cortisol responses did not differ by sex in a direct comparison; free cortisol did, partly because estrogen and the pill raise cortisol's binding protein.<sup class="cite" data-cite="kirschbaum1999 perogamvros2011"></sup> Across the menstrual cycle, basal cortisol differs only slightly (follicular vs luteal d = 0.12).<sup class="cite" data-cite="klusmann2022"></sup></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CYCLE -->
+<section id="cycle" class="block">
+  <h2>3. The menstrual cycle, with its real spread</h2>
+  <p class="prose">Lines are medians across 85 women; shaded bands are the 5th–95th percentiles at each phase, i.e. how much women differ at the same point in the cycle. The phases are plotted in order but are not equally long, and their exact day boundaries are not reproduced here.</p>
+  <div class="filter-row">
+    <div class="seg" role="group" aria-label="Scale">
+      <button type="button" data-scale="lin" aria-pressed="true">Linear scale</button>
+      <button type="button" data-scale="log" aria-pressed="false">Log scale</button>
+    </div>
+    <span class="muted small">Log scale shows relative change: progesterone rises more than 100-fold, which a linear axis hides at the bottom.</span>
+  </div>
+  <div class="grid grid-3">
+    <div class="card"><h3>Estradiol</h3><div class="sub"><span data-unit-label="E2"></span></div><div id="chart-cycle-E2"></div></div>
+    <div class="card"><h3>Progesterone</h3><div class="sub"><span data-unit-label="P4"></span></div><div id="chart-cycle-P4"></div></div>
+    <div class="card"><h3>LH</h3><div class="sub">IU/L</div><div id="chart-cycle-LH"></div></div>
+  </div>
+  <p class="source" data-src="anckaert2021"></p>
+  <p class="prose small muted">Caveats: immunoassays (Roche Elecsys), serum, one cycle per woman sampled about every 4 days, women selected for a clear LH peak and luteal progesterone (123 of 208 enrolled were excluded), cycles mathematically standardized to 29 days. Single samples miss the true peaks, so peak values are understated. Progesterone values of 0.159 nmol/L are the assay's lower limit.</p>
+
+  <h3 style="margin-top:28px">Cycles differ in length, and mostly before ovulation</h3>
+  <div class="tiles" id="tiles-cycle"></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>How long are ovulatory cycles?</h3>
+      <div class="sub">Share of 612,613 cycles by length</div>
+      <div id="chart-cycle-length"></div>
+      <p class="source" data-src="bull2019"></p>
+    </div>
+    <div class="card">
+      <h3>When does ovulation happen in a cycle of this length?</h3>
+      <div class="filter-row">
+        <label for="cycle-len">Cycle length <input id="cycle-len" type="range" min="21" max="40" step="1" value="28"> <output id="cycle-len-out">28</output> days</label>
+      </div>
+      <div id="cycle-explorer"></div>
+      <p class="chart-note">Derived: average luteal-phase length for this length group (Bull 2019) subtracted from the cycle length. Individual cycles vary around it (luteal SD ≈ 2–3 days).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SPREAD -->
+<section id="spread" class="block">
+  <h2>4. Swings within a person vs differences between people</h2>
+  <p class="prose">A ratio has no units, so it is the one way to put hormones side by side. Top: how much a hormone typically changes within one person over a day or a cycle. Bottom: how far apart healthy people are at the same moment (high ÷ low percentile).</p>
+  <div class="card">
+    <h3>Within one person: typical peak ÷ trough</h3>
+    <div class="sub">× fold change · log scale · arrow = lower bound</div>
+    <div id="chart-fold-within"></div>
+    <h3 style="margin-top:18px">Between people: high ÷ low end of the healthy range</h3>
+    <div class="sub">× fold difference · log scale</div>
+    <div id="chart-fold-between"></div>
+    <p class="chart-note">Between-person spreads from single samples also contain measurement error and timing differences, so they somewhat overstate pure biological differences. Percentile definitions differ between sources (see tooltips and the data table).</p>
+  </div>
+  <div class="prose" style="margin-top:14px">
+    <p><strong>How to read it.</strong> The daily swing of cortisol in healthy adults of both sexes is comparable in size to the monthly swing of estradiol. Healthy young men differ from each other in testosterone by about 3.5-fold, more than the typical daily swing measured within one man (≥1.75-fold peak to trough; 1.25–1.33-fold between 08:00 and 16:00). Fold changes are comparable as numbers, but not as effects: a doubling of cortisol and a doubling of estradiol act through different receptors, in different tissues, against different binding proteins.</p>
+  </div>
+
+  <h3 style="margin-top:24px">Slower clocks</h3>
+  <div class="tiles" id="tiles-slow"></div>
+</section>
+
+<!-- ============================================================ EVENTS -->
+<section id="events" class="block">
+  <h2>5. What everyday events do to hormone levels</h2>
+  <p class="prose">Average change compared with the same people's own baseline or control condition. Most studies are small and many include only men; missing data for women is a gap, not evidence of no effect.</p>
+  <div class="card">
+    <h3>Reported average change</h3>
+    <div class="sub">% change from baseline · where a range is reported, the bar shows its smaller end and the whisker the full range · exercise whiskers: ±1 SD between people</div>
+    <div id="chart-events"></div>
+  </div>
+  <h3 style="margin-top:24px">Details and evidence strength</h3>
+  <div class="event-tabs" role="tablist" id="event-tabs"></div>
+  <ul class="effect-list" id="event-cards" role="tabpanel"></ul>
+</section>
+
+<!-- ============================================================ BEHAVIOUR -->
+<section id="behaviour" class="block">
+  <h2>6. From hormone level to how it feels</h2>
+  <p class="prose">Measuring a hormone is easier than linking it to mood. The best tests follow people prospectively (daily ratings, not memory) or change hormones experimentally.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Does mood follow the menstrual cycle?</h3>
+      <div class="sub">47 prospective daily-mood studies of women not seeking treatment, by finding</div>
+      <div id="chart-romans"></div>
+      <p class="chart-note">The review's conclusion: no clear evidence of a specific premenstrual negative mood syndrome in the general population. Methods varied too much for a pooled effect size. A minority of women do have prospectively confirmed PMDD (about 1.6–3.2%).</p>
+      <p class="source" data-src="romans2012 reilly2024"></p>
+    </div>
+    <div class="card">
+      <h3>Does testosterone predict aggression?</h3>
+      <div class="sub">Correlation r with 95% CI, meta-analysis</div>
+      <div id="chart-geniole"></div>
+      <p class="chart-note">r = 0.05 means baseline testosterone accounts for about 0.3% of the differences in aggression between people (r² = 0.003); the largest estimate, changes in testosterone in men (r = 0.16), accounts for about 2.6%.</p>
+      <p class="source" data-src="geniole2020"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Same hormones, different responses</h3>
+    <p class="small">The clearest evidence that level is not experience comes from experiments that hold hormones constant across people. When ovarian hormones were switched off with a GnRH agonist and then added back at normal levels, symptoms returned in women with PMS but not in women without it.<sup class="cite" data-cite="schmidt1998"></sup> Similar designs found that a drop in estradiol triggered mood symptoms only in women with a history of postpartum or perimenopausal depression.<sup class="cite" data-cite="bloch2000 schmidt2015"></sup> These studies are small, but they point the same way: what differs between people is often sensitivity, not the hormone level.</p>
+  </div>
+
+  <h3 style="margin-top:24px">Common claims vs evidence</h3>
+  <p class="small muted">Badges rate the evidence for the statement on the right: strong, moderate, weak, contested or a gap (no verified data found).</p>
+  <div class="claims" id="claims"></div>
+</section>
+
+<!-- ============================================================ METHODS -->
+<section id="methods" class="block">
+  <h2>Methods, limits and sources</h2>
+  <div class="prose">
+    <p><strong>What is plotted.</strong> Only values reported in the cited papers: medians, means, percentiles and reference intervals, converted between units with standard molar factors. Lines connect published points without smoothing; nothing is simulated. Where a paper gave only qualitative results, the dashboard describes them in words instead of drawing a curve. Fold ratios and percentages marked as derived are simple arithmetic on published values.</p>
+    <p><strong>How values were checked.</strong> Each number was read from a PubMed abstract or the full text on PubMed Central. Extraction notes, including what could not be verified, are in the <a href="https://github.com/dryguz/hormones_levels/tree/HEAD/research">research folder</a> of the repository. The work was compiled with AI assistance; please report errors as a GitHub issue.</p>
+    <p><strong>Evidence badges</strong> are a deliberately simple editorial rating: <em>strong</em> = consistent results from large or randomized studies or meta-analyses; <em>moderate</em> = consistent but small or few studies; <em>weak</em> = single small, old or confounded studies; <em>contested</em> = good studies disagree; <em>gap</em> = no verified data found.</p>
+    <p><strong>Not covered.</strong> Puberty, pregnancy, the menopause transition in detail, thyroid and metabolic hormones, people on gender-affirming hormone therapy, hormonal contraceptives other than combined pills, and illness. Event studies are mostly in young, healthy men.</p>
+    <p><strong>Not medical advice.</strong> Reference ranges depend on the laboratory and the assay; individual results should be interpreted by a clinician.</p>
+  </div>
+  <h3>References</h3>
+  <ol class="refs-list" id="refs"></ol>
+</section>
+</main>
+<footer>
+  Built as a static page (no tracking, no external scripts). Data and code: <a href="https://github.com/dryguz/hormones_levels">github.com/dryguz/hormones_levels</a>.
+</footer>
+</body>
+</html>
