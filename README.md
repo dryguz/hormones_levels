@@ -2,7 +2,7 @@
 
 An evidence-based, interactive dashboard of hormone fluctuations in women and men, built as a response to unlabeled charts that show a woman's month as a "hormonal rollercoaster" next to a man's flat line.
 
-The main page (`index.html`) is a compact dashboard: key numbers, a **monthly chart that compares up to three people** (woman/man, age, BMI, activity, contraception, sleep, time of the blood draw), and short panels on within- vs between-person variation, everyday events and hormones vs mood. The full evidence page (`details.html`) has every section in depth:
+The main page (`index.html`) is a compact dashboard: key numbers, an **hour-by-hour chart over one cycle that compares up to three people** (woman/man, age, BMI, activity, contraception, sleep), with daily rhythms where their size is published and a zoom from 1 day to the whole cycle, and short panels on within- vs between-person variation, everyday events and hormones vs mood. The full evidence page (`details.html`) has every section in depth:
 
 1. **Like with like**: the same hormone (estradiol, testosterone) in both sexes, with real units.
 2. **Daily clocks**: cortisol and testosterone rhythms that everyone has.
@@ -36,7 +36,7 @@ then visit `http://localhost:8000/`. (Opening `index.html` directly from disk do
 | `assets/charts.js` | Small dependency-free SVG chart library (line + band, range, bar) |
 | `assets/style.css` | Styles, light/dark themes |
 | `research/00-summary.md` | What is known and what can be shown |
-| `research/01`–`07` | Extraction notes per topic (including profile modifiers), with verification tags and unverified items |
+| `research/01`–`08` | Extraction notes per topic (including profile modifiers), with verification tags and unverified items |
 
 ## Method in brief
 
