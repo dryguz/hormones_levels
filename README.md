@@ -1,6 +1,6 @@
 # Hormones fluctuate in everyone
 
-An evidence-based, interactive dashboard of hormone fluctuations in women and men, built as a response to unlabeled charts that show a woman's month as a "hormonal rollercoaster" next to a man's flat line.
+An evidence-based, interactive dashboard of hormone levels in women and men: how they change over a day and over a menstrual cycle, how much healthy people differ, what age, body weight, activity, contraception and sleep do to them, and what is known about hormones and mood.
 
 The main page (`index.html`) is a compact dashboard: key numbers, an **hour-by-hour chart over one cycle that compares up to three people** (woman/man, age, BMI, activity, contraception, sleep), with daily rhythms where their size is published and a zoom from 1 day to the whole cycle, and short panels on within- vs between-person variation, everyday events and hormones vs mood. The full evidence page (`details.html`) has every section in depth:
 
